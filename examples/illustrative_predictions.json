@@ -1,0 +1,29 @@
+[
+  {
+    "id": "fictional-1",
+    "reference": "Maya booked the meeting room for Tuesday.",
+    "predictions": {
+      "baseline": "Maya booked a room.",
+      "full": "Maya booked the meeting room for Tuesday.",
+      "lora": "Maya booked the meeting room on Tuesday."
+    }
+  },
+  {
+    "id": "fictional-2",
+    "reference": "The order was delayed, and Leo requested a refund.",
+    "predictions": {
+      "baseline": "Leo ordered something.",
+      "full": "Leo requested a refund because the order was delayed.",
+      "lora": "The order was delayed and Leo requested a refund."
+    }
+  },
+  {
+    "id": "fictional-3",
+    "reference": "Nora will send the revised budget before Friday.",
+    "predictions": {
+      "baseline": "Nora will send the budget.",
+      "full": "Nora will send the revised budget before Friday.",
+      "lora": "Nora plans to send the revised budget before Friday."
+    }
+  }
+]

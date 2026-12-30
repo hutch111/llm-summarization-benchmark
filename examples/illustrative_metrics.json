@@ -1,0 +1,33 @@
+{
+  "scoring": "Whitespace-independent word tokens; casefolded, no stemming; macro-average F1",
+  "examples": 3,
+  "methods": {
+    "baseline": {
+      "rouge1": 0.4937839937839938,
+      "rouge2": 0.2558922558922559,
+      "rougeL": 0.4937839937839938
+    },
+    "full": {
+      "rouge1": 0.9629629629629629,
+      "rouge2": 0.9166666666666666,
+      "rougeL": 0.8148148148148148
+    },
+    "lora": {
+      "rouge1": 0.8935574229691876,
+      "rouge2": 0.7777777777777778,
+      "rougeL": 0.8935574229691876
+    }
+  },
+  "paired_rougeL_deltas": {
+    "full vs baseline": {
+      "mean_delta": 0.32103082103082103,
+      "ci95_low": 0.23076923076923073,
+      "ci95_high": 0.4545454545454546
+    },
+    "lora vs baseline": {
+      "mean_delta": 0.3997734291851939,
+      "ci95_low": 0.05429864253393657,
+      "ci95_high": 0.8333333333333334
+    }
+  }
+}
