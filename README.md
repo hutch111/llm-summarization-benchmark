@@ -25,6 +25,18 @@ The lab evaluated supplied trained checkpoints using a course-provided results d
 
 On that evaluation, LoRA reached approximately **96.8% of the full model's ROUGE-1 score**, with **1.41% of its adapted model parameters trainable**. These are course-lab observations, not freshly measured results from the standalone implementation. See [the lab observations and limitations](docs/lab-observations.md) for the exact methodology.
 
+### Standalone benchmark: independently runtime-tested
+
+A [GitHub Actions CPU smoke run](https://github.com/hutch111/llm-summarization-benchmark/actions/runs/52759867420) completed the independent baseline, full fine-tuning and LoRA paths with FLAN-T5-small, one update each, 4 training records and 2 test records.
+
+| Method | Trainable parameters | Trainable share | ROUGE-1 F1 |
+|---|---:|---:|---:|
+| Frozen baseline | 0 | 0.00% | 0.0286 |
+| Full | 76,961,152 | 100.00% | 0.0286 |
+| LoRA | 344,064 | 0.45% | 0.0286 |
+
+The run confirms that the pipeline works; its tiny evaluation and unchanged scores are **not evidence of model-quality improvement**. See [verified run details](docs/standalone-smoke-test.md) and the linked aggregate artifact for timings and metrics.
+
 ## Architecture
 
 ```mermaid
@@ -114,14 +126,14 @@ requirements.txt             ML dependencies
 examples/                    Synthetic fixture + verified evaluation output
 notebooks/                   Guided notebook
 tests/                       Automated unit tests
-docs/lab-observations.md     Attributed course-lab benchmark results
-.github/workflows/           Automated checks and optional model smoke run
+docs/                        Course observations + independently verified smoke run
+.github/workflows/           Unit tests and real-model CPU smoke run
 ```
 
 ## Validation and limitations
 
 - The standalone evaluator, CLI and **17 unit tests** ran successfully in a clean Python environment.
-- The separate ML training path requires PyTorch and Hugging Face dependencies. It is designed for real model inference and training, but the local verification environment did not contain those packages or a GPU; local syntax/unit verification is not a full ML runtime test.
+- The real-model CPU smoke run also passed on GitHub Actions after pinning compatible pandas 2.3.3. The local environment was used for the dependency-free checks, while GitHub's runner verified actual model inference, both tuning paths, evaluation and result export. [Evaluation CI](https://github.com/hutch111/llm-summarization-benchmark/actions/runs/52759867395) · [Real-model CI](https://github.com/hutch111/llm-summarization-benchmark/actions/runs/52759867420).
 - Independent evaluation uses word tokens without stemming and does not implement ROUGE-Lsum, so its numbers are not directly interchangeable with the course's stemming/aggregation settings.
 - ROUGE is a lexical similarity measure, not a factuality or semantic-correctness guarantee. Perform human review and retain paired example-level analysis.
 - Small samples and short training budgets are demonstrations. Use multiple seeds, more updates and a larger held-out sample before drawing strong conclusions.
